@@ -1,0 +1,364 @@
+{
+  "label": "base-full",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "system": "full",
+  "n": 42,
+  "seconds": 213,
+  "metrics": {
+    "Valid format": 62.5,
+    "Right tool": 62.5,
+    "Chat OK": 70.0,
+    "Overall": 64.3,
+    "Exact match": null
+  },
+  "items": [
+    {
+      "prompt": "remind me to call mom at 6",
+      "expected_tool": "set_reminder",
+      "reply": "{\"tool\": \"set_reminder\", \"text\": \"Call Mom\", \"time\": \"2026-11-25T16:00\"}",
+      "valid": true,
+      "got_tool": "set_reminder",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "uhh set smth for like 5ish tmrw to finish bio hw",
+      "expected_tool": "set_reminder",
+      "reply": "{\"tool\": \"set_reminder\", \"text\": \"Finish homework assignment\", \"time\": \"tomorrow\"}",
+      "valid": false,
+      "got_tool": "set_reminder",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "reminder: dentist friday 3pm",
+      "expected_tool": "set_reminder",
+      "reply": "{\"tool\": \"set_reminder\", \"text\": \"dentist friday 3pm\", \"time\": \"friday\"}",
+      "valid": false,
+      "got_tool": "set_reminder",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "remind me to submit the essay tomorrow at 5pm",
+      "expected_tool": "set_reminder",
+      "reply": "{\"tool\": \"set_reminder\", \"text\": \"Submit essay tomorrow at 5pm\", \"time\": \"tomorrow\"}",
+      "valid": false,
+      "got_tool": "set_reminder",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "timer 20 min for pasta",
+      "expected_tool": "set_timer",
+      "reply": "{\"tool\": \"set_timer\", \"seconds\": 1200}",
+      "valid": false,
+      "got_tool": "set_timer",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "set a timer for 90 seconds",
+      "expected_tool": "set_timer",
+      "reply": "{\"tool\": \"set_timer\", \"seconds\": 90}",
+      "valid": false,
+      "got_tool": "set_timer",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "tmier 5 min",
+      "expected_tool": "set_timer",
+      "reply": "{\"tool\": \"set_timer\", \"seconds\": 300}",
+      "valid": false,
+      "got_tool": "set_timer",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "countdown 10 minutes for the oven",
+      "expected_tool": "set_timer",
+      "reply": "{\"tool\": \"set_timer\", \"seconds\": 600}",
+      "valid": false,
+      "got_tool": "set_timer",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "note: buy milk and charger",
+      "expected_tool": "add_note",
+      "reply": "{\"tool\": \"add_note\", \"text\": \"buy milk and charger\"}",
+      "valid": true,
+      "got_tool": "add_note",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "write down that the wifi password is on the fridge",
+      "expected_tool": "add_note",
+      "reply": "{\"tool\": \"add_note\", \"text\": \"WiFi password is on the fridge\"}",
+      "valid": true,
+      "got_tool": "add_note",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "save a note - project due thursday",
+      "expected_tool": "add_note",
+      "reply": "{\"tool\": \"add_note\", \"text\": \"Project due Thursday\"}",
+      "valid": true,
+      "got_tool": "add_note",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "jot down: ask teacher about extra credit",
+      "expected_tool": "add_note",
+      "reply": "{\"tool\": \"add_note\", \"text\": \"Ask teacher about extra credit\"}",
+      "valid": true,
+      "got_tool": "add_note",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "what did i write about milk",
+      "expected_tool": "search_notes",
+      "reply": "{\"tool\": \"search_notes\", \"query\": \"milk\"}",
+      "valid": true,
+      "got_tool": "search_notes",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "find my notes about the project",
+      "expected_tool": "search_notes",
+      "reply": "{\"tool\": \"search_notes\", \"query\": \"project\"}",
+      "valid": true,
+      "got_tool": "search_notes",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "do i have any notes on wifi",
+      "expected_tool": "search_notes",
+      "reply": "{\"tool\": \"search_notes\", \"query\": \"wifi\"}",
+      "valid": true,
+      "got_tool": "search_notes",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "show my notes",
+      "expected_tool": "search_notes",
+      "reply": "{\"tool\": \"search_notes\", \"query\": \"notes\"}",
+      "valid": true,
+      "got_tool": "search_notes",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "pull up spotify pls",
+      "expected_tool": "open_app",
+      "reply": "{\"tool\": \"open_app\", \"app\": \"Spotify\"}",
+      "valid": false,
+      "got_tool": "open_app",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "open firefox",
+      "expected_tool": "open_app",
+      "reply": "{\"tool\": \"open_app\", \"app\": \"firefox\"}",
+      "valid": true,
+      "got_tool": "open_app",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "launch the terminal",
+      "expected_tool": "open_app",
+      "reply": "{\"tool\": \"open_app\", \"app\": \"terminal\"}",
+      "valid": true,
+      "got_tool": "open_app",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "start discord",
+      "expected_tool": "open_app",
+      "reply": "{\"tool\": \"open_app\", \"app\": \"discord\"}",
+      "valid": true,
+      "got_tool": "open_app",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "whats 15% of 84",
+      "expected_tool": "calculate",
+      "reply": "{\"tool\":\"calculate\",\"expression\":\"15*84/100\"}",
+      "valid": true,
+      "got_tool": "calculate",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "calculate 23 * 47",
+      "expected_tool": "calculate",
+      "reply": "{\"tool\": \"calculate\", \"expression\": \"23 * 47\"}",
+      "valid": true,
+      "got_tool": "calculate",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "how much is 1250 divided by 5",
+      "expected_tool": "calculate",
+      "reply": "250",
+      "valid": false,
+      "got_tool": null,
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "what's 18% tip on 64",
+      "expected_tool": "calculate",
+      "reply": "{\"tool\":\"calculate\",\"expression\":\"18/100*64\"}",
+      "valid": true,
+      "got_tool": "calculate",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "turn it down a bit",
+      "expected_tool": "set_volume",
+      "reply": "{\"tool\": \"set_volume\", \"action\": \"down\"}",
+      "valid": false,
+      "got_tool": "set_volume",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "set volume to 30",
+      "expected_tool": "set_volume",
+      "reply": "{\"tool\": \"set_volume\", \"action\": \"set\", \"level\": 30}",
+      "valid": true,
+      "got_tool": "set_volume",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "mute",
+      "expected_tool": "set_volume",
+      "reply": "{\"tool\": \"set_volume\", \"action\": \"mute\"}",
+      "valid": false,
+      "got_tool": "set_volume",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "make it louder",
+      "expected_tool": "set_volume",
+      "reply": "{\"tool\": \"set_volume\", \"action\": \"up\"}",
+      "valid": false,
+      "got_tool": "set_volume",
+      "passed": false,
+      "exact": null
+    },
+    {
+      "prompt": "screenshot my screen",
+      "expected_tool": "take_screenshot",
+      "reply": "{\"tool\": \"take_screenshot\", \"target\": \"full\"}",
+      "valid": true,
+      "got_tool": "take_screenshot",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "take a screenshot of this window",
+      "expected_tool": "take_screenshot",
+      "reply": "{\"tool\": \"take_screenshot\", \"target\": \"window\"}",
+      "valid": true,
+      "got_tool": "take_screenshot",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "capture a region of the screen",
+      "expected_tool": "take_screenshot",
+      "reply": "{\"tool\": \"take_screenshot\", \"target\": \"region\"}",
+      "valid": true,
+      "got_tool": "take_screenshot",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "ss pls",
+      "expected_tool": "take_screenshot",
+      "reply": "{\"tool\": \"take_screenshot\", \"target\": \"full\"}",
+      "valid": true,
+      "got_tool": "take_screenshot",
+      "passed": true,
+      "exact": null
+    },
+    {
+      "prompt": "what's a timer?",
+      "expected_tool": null,
+      "reply": "A timer is a tool that helps you set a specific amount of time for tasks or activities.",
+      "passed": true
+    },
+    {
+      "prompt": "how do i take a screenshot on linux",
+      "expected_tool": null,
+      "reply": "{\"tool\": \"take_screenshot\", \"target\": \"window\"}",
+      "passed": false
+    },
+    {
+      "prompt": "explain what a reminder app does",
+      "expected_tool": null,
+      "reply": "A reminder app helps you set reminders for tasks or events at specific times. It can alert you via notifications on your phone to remind you about upcoming deadlines, meetings, appointments, etc.",
+      "passed": true
+    },
+    {
+      "prompt": "how do i open a terminal on linux?",
+      "expected_tool": null,
+      "reply": "{\"tool\": \"open_app\", \"app\": \"terminal\"}",
+      "passed": false
+    },
+    {
+      "prompt": "what does mute mean",
+      "expected_tool": null,
+      "reply": "Mute means to silence or turn off sound on your device.",
+      "passed": true
+    },
+    {
+      "prompt": "hey how are you",
+      "expected_tool": null,
+      "reply": "I'm just a computer program, but I'm here to help! How can I assist you today?",
+      "passed": true
+    },
+    {
+      "prompt": "what's the capital of france",
+      "expected_tool": null,
+      "reply": "Paris is the capital of France.",
+      "passed": true
+    },
+    {
+      "prompt": "tell me a joke",
+      "expected_tool": null,
+      "reply": "{\"tool\": \"add_note\", \"text\": \"Why don't scientists trust atoms? Because they make up everything!\"}",
+      "passed": false
+    },
+    {
+      "prompt": "can you explain percentages?",
+      "expected_tool": null,
+      "reply": "Sure! Percentages represent parts per hundred. For example, if something represents 25 out of every 100, it is said to be 25%.",
+      "passed": true
+    },
+    {
+      "prompt": "who wrote hamlet",
+      "expected_tool": null,
+      "reply": "William Shakespeare wrote Hamlet.",
+      "passed": true
+    }
+  ]
+}

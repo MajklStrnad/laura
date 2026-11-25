@@ -1,0 +1,1 @@
+Laura is a school project, fine tuning a small local model (qwen/qwen2.5-1.5b-instruct) trained using LoRA (which is where the name Laura comes from). Laura has access to tools and acts as a personal assistant helping with small tasks, calling the available tools or chatting. Wish me luck.
